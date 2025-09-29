@@ -1,42 +1,72 @@
-# Expense Tracker (ASP.NET Web Forms + ADO.NET + SQL Server LocalDB)
 
-A simple, responsive expense tracker built with **ASP.NET Web Forms (C#)**, **Bootstrap 5**, and **ADO.NET** (no ORM).  
-Backed by **SQL Server LocalDB**. Includes SQL scripts and seed data.
+# 💰 Expense Tracker (ASP.NET Web Forms + ADO.NET + SQL Server LocalDB)
 
-## Features
-- User Registration & Login (Forms Authentication; passwords hashed with SHA-256)
-- Add, Edit, Delete Expenses (Date, Category, Amount, Description)
-- Filter by Date Range & Category
-- Summaries:
-  - Totals by Category (with date filters)
-  - Totals by Month
-- Responsive UI via Bootstrap 5
-- Pure ADO.NET for all CRUD operations
-- SQL scripts included under `/Database`
-- Clean project structure (Web Forms pages, App_Code, App_Data, Database)
+[![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-blue)](https://dotnet.microsoft.com/)
+[![ASP.NET](https://img.shields.io/badge/ASP.NET-WebForms-lightgrey)](https://learn.microsoft.com/en-us/aspnet/web-forms/)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-LocalDB-red)](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3)](https://getbootstrap.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Tech
-- ASP.NET Web Forms on .NET Framework 4.7.2
-- SQL Server LocalDB (`(LocalDB)\MSSQLLocalDB`)
-- Bootstrap 5 (via CDN)
+A simple, responsive **Expense Tracker** built with **ASP.NET Web Forms (C#)**, **ADO.NET**, and **Bootstrap 5**.  
+Backed by **SQL Server LocalDB**. Includes **SQL scripts & seed data** to get started quickly.
 
-## Quick Start (Local)
+---
+
+## ✨ Features
+
+- 🔑 **User Registration & Login** (Forms Authentication; passwords hashed with SHA-256)  
+- 📝 **Expense Management** – Add, Edit, Delete expenses with:
+  - Date  
+  - Category  
+  - Amount  
+  - Description  
+- 🔍 **Filtering** – By **date range** and **category**  
+- 📊 **Summaries**
+  - Totals by **Category** (with date filters)  
+  - Totals by **Month**  
+- 📱 **Responsive UI** via **Bootstrap 5**  
+- ⚡ **Pure ADO.NET** (no ORM like EF)  
+- 🗄️ **SQL scripts included** under `/Database`  
+- 📂 **Clean project structure** (`App_Code`, `App_Data`, `Database`, etc.)  
+
+---
+
+## 🛠 Tech Stack
+
+- **ASP.NET Web Forms** (.NET Framework **4.7.2**)  
+- **SQL Server LocalDB** (`(LocalDB)\MSSQLLocalDB`)  
+- **ADO.NET** (`SqlConnection`, `SqlCommand`, `SqlDataReader`)  
+- **Bootstrap 5** (via CDN)  
+
+---
+
+## 🚀 Quick Start (Local Setup)
+
 1. **Create DB & Tables**
-   - Open **SQL Server Management Studio (SSMS)** or `sqlcmd` against your LocalDB instance.
-   - Run in order:
-     - `Database/01_create_db.sql`
-     - `Database/02_create_tables.sql`
-     - `Database/03_seed_data.sql` (creates user `demo` / password `demo123` and sample expenses)
-2. **Configure Connection String**
-   - `Web.config` has a default connection string named `ExpenseDb` for LocalDB/ExpenseTrackerDb.
-   - If needed, change the server/instance or database name.
-3. **Open & Run**
-   - Open `ExpenseTrackerWebFormsAdo.sln` in Visual Studio (2019/2022) **or** open the `.csproj` directly.
-   - Press F5 (IIS Express). The login page is at `/Auth/Login.aspx`.
-4. **Login**
-   - Use **demo / demo123** (or register a new user).
+   - Open **SQL Server Management Studio (SSMS)** or `sqlcmd` against LocalDB.
+   - Run scripts in order:
+     1. `Database/01_create_db.sql`  
+     2. `Database/02_create_tables.sql`  
+     3. `Database/03_seed_data.sql` → creates user `demo / demo123` with sample expenses  
 
-## Project Structure
+2. **Configure Connection String**
+   - `Web.config` → connection string `ExpenseDb` (default points to `ExpenseTrackerDb`)  
+   - Update if your SQL instance or DB name differs.  
+
+3. **Run the App**
+   - Open `ExpenseTrackerWebFormsAdo.sln` in **Visual Studio 2019/2022**  
+   - Press **F5** (IIS Express)  
+   - Login page: `/Auth/Login.aspx`  
+
+4. **Login**
+   - Username: `demo`  
+   - Password: `demo123`  
+   - Or register a new account.  
+
+---
+
+## 📂 Project Structure
+
 ```
 /App_Code
   /Repositories
@@ -66,15 +96,29 @@ Global.asax (+ .cs)
 Web.config
 README.md
 ```
-### Notes
-- **Security**: This is a teaching/demo app. For production, consider stronger password policies, HTTPS, CSRF defenses, validation summaries, and parameter whitelisting.
-- **Categories**: Free-text by design; you can normalize to a `Categories` table if preferred.
-- **Bootstrap**: Project uses CDN for Bootstrap and jQuery (placeholders also included under `/Content` and `/Scripts`).
 
-## ADO.NET Highlights
-- Uses `SqlConnection`, `SqlCommand`, `SqlDataReader`.
-- Parameterized queries for CRUD to prevent SQL injection.
-- No Entity Framework or any ORM.
+---
 
-## License
-MIT
+## ⚠️ Notes
+
+- 🔐 **Security**: Demo-only. For production:
+  - Enforce strong passwords  
+  - Use HTTPS  
+  - Add CSRF protection  
+  - Harden input validation  
+- 🏷 **Categories**: Currently free-text. Can be normalized to a table if desired.  
+- 🎨 **Bootstrap**: Uses CDN (local placeholders included under `/Content` and `/Scripts`).  
+
+---
+
+## 📘 ADO.NET Highlights
+
+- Uses **`SqlConnection`**, **`SqlCommand`**, **`SqlDataReader`**  
+- Parameterized queries → prevents **SQL Injection**  
+- **No Entity Framework / ORM**  
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
