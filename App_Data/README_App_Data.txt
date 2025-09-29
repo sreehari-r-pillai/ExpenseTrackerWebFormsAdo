@@ -1,0 +1,1 @@
+This folder can hold the .mdf if you choose to attach a DB file. This project uses scripts under /Database to create LocalDB.

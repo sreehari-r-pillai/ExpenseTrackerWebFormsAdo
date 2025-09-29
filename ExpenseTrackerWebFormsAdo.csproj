@@ -1,0 +1,66 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\WebApplications\Microsoft.WebApplication.targets" Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\WebApplications\Microsoft.WebApplication.targets')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>10.0.0</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{2E21C1B0-0B62-4D93-B9A2-5C7B4C0B1234}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ExpenseTrackerWebFormsAdo</RootNamespace>
+    <AssemblyName>ExpenseTrackerWebFormsAdo</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Web.config" />
+    <Content Include="Global.asax" />
+    <Content Include="README.md" />
+    <Content Include="App_Data\README_App_Data.txt" />
+    <Content Include="Database\01_create_db.sql" />
+    <Content Include="Database\02_create_tables.sql" />
+    <Content Include="Database\03_seed_data.sql" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\jquery.min.js" />
+    <Content Include="Default.aspx" />
+    <Content Include="Auth\Login.aspx" />
+    <Content Include="Auth\Register.aspx" />
+    <Content Include="Expenses\Expenses.aspx" />
+    <Content Include="Expenses\EditExpense.aspx" />
+    <Content Include="Reports\Summary.aspx" />
+    <Compile Include="App_Code\Models.cs" />
+    <Compile Include="App_Code\Db.cs" />
+    <Compile Include="App_Code\Repositories\ExpenseRepository.cs" />
+    <Compile Include="App_Code\Repositories\UserRepository.cs" />
+    <Compile Include="App_Code\Security\AuthHelper.cs" />
+    <Compile Include="Global.asax.cs" />
+    <Compile Include="Auth\Login.aspx.cs" />
+    <Compile Include="Auth\Register.aspx.cs" />
+    <Compile Include="Expenses\Expenses.aspx.cs" />
+    <Compile Include="Expenses\EditExpense.aspx.cs" />
+    <Compile Include="Reports\Summary.aspx.cs" />
+    <Compile Include="Default.aspx.cs" />
+  </ItemGroup>
+</Project>
